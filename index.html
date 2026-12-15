@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuseJazz — 리드시트로 만드는 즉흥 솔로 연습</title>
+<meta name="description" content="Black Orpheus, It Had To Be You 등 리드시트의 코드 진행 위에 매번 새로운 재즈 솔로와 워킹베이스를 만들어 듣고 연습하는 페이지">
+<style>
+:root{--bg:#0d1117;--panel:#161c26;--panel2:#1c2432;--ink:#f2ead9;--muted:#a9b2c3;--amber:#f0b35e;--amber2:#ffd08a;--teal:#57c7b8;--line:#2b3547;--paper:#f7f0dd;--paper-ink:#20242c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#2a2118 0,transparent 60%),radial-gradient(800px 500px at 0 0,#14242a 0,transparent 55%),var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.55}
+a{color:var(--amber2)}button,select,input{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 64px}
+header{padding:34px 0 10px}
+.kicker{letter-spacing:.22em;font-size:12px;color:var(--teal);font-weight:700}
+h1{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(34px,6vw,64px);line-height:1.08;margin:10px 0 12px}
+h1 em{color:var(--amber);font-style:italic}
+.lede{max-width:760px;color:var(--muted);font-size:17px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:4px 6px 0 0;color:var(--muted);font-size:13px;background:rgba(255,255,255,.03)}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+select,input[type=range]{width:100%}select{background:#0f141d;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+input[type=range]{accent-color:var(--amber)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{border:1px solid var(--line);background:#0f141d;color:var(--ink);border-radius:999px;padding:11px 18px;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--amber)}.btn.primary{background:var(--amber);color:#231708;border-color:var(--amber)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}.check input{accent-color:var(--amber);width:18px;height:18px}
+.songhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
+.songhead h2{font-family:Georgia,serif;font-size:clamp(24px,4vw,38px);margin:0}
+.sub{color:var(--muted)} .seed{font-family:ui-monospace,monospace;color:var(--teal);font-size:13px}
+.paper{background:var(--paper);color:var(--paper-ink);border-radius:14px;padding:10px 6px;overflow-x:auto;margin-top:14px}
+.paper svg{min-width:860px;width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:13px;margin-top:10px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 8px;font-size:17px}.card p,.card li{color:var(--muted);font-size:14.5px}.card ul{padding-left:18px;margin:8px 0}
+.tag{display:inline-block;background:rgba(87,199,184,.13);color:#9fe3d9;border-radius:999px;padding:2px 10px;font-size:12.5px;margin:2px 4px 2px 0}
+footer{color:var(--muted);font-size:13.5px;margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:640px){.wrap{padding:18px 12px 48px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">MUSEJAZZ · LEAD SHEET SOLO LAB · COMPLETE</div>
+  <h1>리드시트 위에,<br><em>매번 새로운 솔로</em>를 써 드려요.</h1>
+  <p class="lede">리드시트 3곡과 연습 형식의 코드 진행을 읽어, 헤드부터 즉흥 솔로·베이스·반주·연습 도구까지 한 번에 쓰는 완성본입니다. 솔로는 프레이즈 의도, 호흡·밀도 예산, 코드톤 착지와 가이드톤 해결, 동기 반복과 질문–대답을 규칙으로 삼아 브라우저 안에서 새로 생성되며, 어색함 탐지 지표로 스스로 점검합니다.</p>
+  <span class="badge">🎷 솔로 생성</span><span class="badge">🎸 워킹베이스</span><span class="badge">🎹 컴핑</span><span class="badge">🥁 스윙 / 보사노바</span><span class="badge">⬇ MIDI 내보내기</span>
+</header>
+
+<section class="panel" aria-label="연습 설정">
+  <div class="controls">
+    <div><label for="songSel">곡 (리드시트)</label><select id="songSel"></select></div>
+    <div><label for="styleSel">솔로 성격</label><select id="styleSel">
+      <option value="sing">노래처럼 — 음은 적게, 말끝은 길게</option>
+      <option value="balance" selected>균형 — 노래와 비밥 사이</option>
+      <option value="bebop">비밥 — 8분 라인·감싸기·크로매틱</option>
+    </select></div>
+    <div><label for="diffSel">난이도</label><select id="diffSel">
+      <option value="1">1 · 입문 (코드톤 중심)</option><option value="2">2 · 초급</option>
+      <option value="3" selected>3 · 중급</option><option value="4">4 · 중상급 (텐션)</option><option value="5">5 · 심화</option>
+    </select></div>
+    <div><label for="seqSel">연주 순서</label><select id="seqSel">
+      <option value="head-solo-head" selected>헤드 → 솔로 → 헤드</option>
+      <option value="solo">솔로만</option><option value="head-solo">헤드 → 솔로</option><option value="head">헤드만</option>
+    </select></div>
+    <div><label for="tempo">속도 <span id="tempoVal"></span> BPM</label><input id="tempo" type="range" min="60" max="240" step="1"></div>
+    <div><label for="transpose">조 변환 <span id="trVal">0</span> 반음</label><input id="transpose" type="range" min="-6" max="6" step="1" value="0"></div>
+    <div><label for="viewSel">악보 표시</label><select id="viewSel">
+      <option value="both" selected>헤드 + 솔로 함께</option><option value="solo">솔로만</option><option value="head">헤드(리드시트)만</option><option value="hide">음표 가리기 (듣고 따라 불기)</option>
+    </select></div>
+  </div>
+  <div class="controls" style="margin-top:14px">
+    <div><label for="engineSel">생성 엔진</label><select id="engineSel">
+      <option value="phrase" selected>프레이즈 문법 v2 — 호흡·밀도 예산·착지 규칙</option>
+      <option value="legacy">레거시 비교 — 음 단위 생성 (쏟아내는 느낌 재현)</option>
+    </select></div>
+    <div><label for="density">밀도 <span id="densityVal">5</span> / 10 (난이도와 별도)</label><input id="density" type="range" min="1" max="10" step="1" value="5"></div>
+    <div><label for="minorSel">단조 색채</label><select id="minorSel">
+      <option value="auto" selected>자동 판정</option><option value="harmonic">하모닉 마이너</option>
+      <option value="melodic">멜로딕 마이너</option><option value="dorian">도리안</option>
+    </select></div>
+    <div><label for="bassSel">베이스·반주 스타일</label><select id="bassSel">
+      <option value="auto" selected>자동 (곡에 맞춤)</option><option value="swing">스윙 워킹</option>
+      <option value="bossa">보사노바</option><option value="ballad">발라드 투필</option>
+      <option value="latin">라틴 텀바오</option><option value="funk">펑크</option>
+    </select></div>
+    <div><label for="loopStart">구간 반복 시작 마디 (0=전체)</label><input id="loopStart" type="number" min="0" value="0" style="width:100%;background:#0f141d;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px"></div>
+    <div><label for="loopEnd">구간 반복 끝 마디</label><input id="loopEnd" type="number" min="0" value="0" style="width:100%;background:#0f141d;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px"></div>
+    <div><label for="importFile">내 MusicXML 불러오기</label><input id="importFile" type="file" accept=".musicxml,.xml" style="width:100%;color:var(--muted)"></div>
+  </div>
+  <div class="row">
+    <button class="btn primary" id="playBtn">▶ 연주하기</button>
+    <button class="btn" id="stopBtn" disabled>■ 정지</button>
+    <button class="btn" id="newBtn">↻ 새 솔로 만들기</button>
+    <button class="btn" id="midiBtn">⬇ MIDI 저장</button>
+    <button class="btn" id="xmlBtn">⬇ 솔로 MusicXML</button>
+    <button class="btn" id="svgBtn">⬇ 악보 SVG</button>
+    <button class="btn" id="shareBtn">🔗 시드 링크 복사</button>
+    <label class="check"><input type="checkbox" id="headBorrow" checked> 헤드 동기 차용</label>
+    <label class="check"><input type="checkbox" id="countIn" checked> 카운트인</label>
+    <label class="check"><input type="checkbox" id="trade"> 트레이드 4마디 (솔로/내 차례)</label>
+    <label class="check"><input type="checkbox" id="ramp"> 템포 램프 (+4 BPM/코러스)</label>
+    <span class="seed" id="seedLabel"></span>
+  </div>
+</section>
+
+<section class="panel" aria-label="악보">
+  <div class="songhead">
+    <div><h2 id="songTitle"></h2><div class="sub" id="songSub"></div></div>
+    <div class="sub" id="songMeta"></div>
+  </div>
+  <div class="paper" id="score" role="img" aria-label="코드 기호와 헤드 멜로디, 생성된 솔로가 표시된 악보"></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#8a8f98"></span>헤드 멜로디(리드시트)</span>
+    <span><span class="dot" style="background:#d9822b"></span>솔로 코드톤</span><span><span class="dot" style="background:#2e7d72"></span>스케일·텐션</span><span><span class="dot" style="background:#c0392b"></span>크로매틱 접근</span><span><span class="dot" style="background:#27864a"></span>해결</span>
+    <span>코드 기호는 마디 위, 숫자는 마디 번호입니다. 재생 중 현재 마디가 강조됩니다.</span>
+  </div>
+  <div id="audit" style="margin-top:14px;background:rgba(87,199,184,.08);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:14px"></div>
+  <p id="practice" style="color:var(--muted)"></p>
+  <div id="focusTags"></div>
+  <p class="sub">원본 리드시트: <a id="xmlLink" href="#" download>MusicXML 내려받기</a></p>
+</section>
+
+<div class="grid">
+  <article class="card"><h3>🎷 연주자 관점</h3><p>좋은 연습 솔로는 “맞는 음”보다 <b>다음 코드로 어떻게 건너가는가</b>가 중요합니다. 이 프로토타입은 코드가 바뀌는 자리에서 3·7음 가이드톤 해결을 우선하고, 프레이즈 끝에서는 3·5·9음에 길게 착지하도록 설계했습니다.</p></article>
+  <article class="card"><h3>👂 관객 관점</h3><p>기억에 남는 솔로는 반복과 변형, 여백, 그리고 한 번의 정점이 만듭니다. 앞 프레이즈의 리듬 동기를 뒤에서 되받아치고, 곡의 60~75% 지점에서 음역을 가장 높게 여는 “이야기 곡선”을 적용했습니다.</p></article>
+  <article class="card"><h3>🎼 재즈 전문가 관점</h3><p>스케일 암기식 생성을 피하고 코드 기능(토닉·도미넌트·ii–V), 텐션의 강박/약박 배치, 크로매틱 접근과 감싸기를 구분했습니다. 자세한 감사 결과는 저장소의 <a href="ANALYSIS.md">ANALYSIS.md</a>에 정리했습니다.</p></article>
+  <article class="card"><h3>💻 코딩 전문가 관점</h3><p>상용 본체의 서버·결제 코드를 공개 저장소에 올리지 않고, 이 페이지는 정적 파일만으로 동작합니다. 시드 기반 생성이라 같은 시드에서는 같은 솔로를 재현할 수 있어 A/B 비교와 회귀 테스트가 가능합니다.</p></article>
+</div>
+
+<footer>
+  MuseJazz 프로토타입 · 리드시트 파일은 사용자가 제공한 MusicXML을 그대로 포함했습니다. 상용 서비스에 곡을 공개·판매할 때는 각 곡의 권리 확인이 필요합니다.
+</footer>
+</div>
+<script>
+"use strict";
+const SONGS = [{"id":"black-orpheus","file":"lead-sheets/black-orpheus.musicxml","title":"Black Orpheus","subtitle":"Manhã de Carnaval · A minor · 보사노바","tempo":132,"feel":"bossa","keyLabel":"A minor","practice":"A단조의 ii–V–i(Bm7♭5가 아닌 Bm7로 적힌 점에 주의)와 C장조로 잠시 열리는 ii–V–I를 구분해 들어보세요. 멜로디의 긴 음 뒤에 오는 짧은 대답 프레이즈가 솔로의 호흡 모델입니다.","focus":["단조 ii–V–i","보사노바 호흡","긴 음 뒤의 대답"],"fifths":0,"measures":[{"chords":[],"notes":[{"beat":0.0,"dur":2.0,"midi":null},{"beat":2.0,"dur":1.0,"midi":null},{"beat":3.0,"dur":1.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":null},{"beat":3.0,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.0,"dur":1.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"major-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":1,"rootPc":1,"kind":"diminished-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":2.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"major-sixth","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.5,"dur":0.5,"midi":60,"step":"C","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":2.0,"midi":60,"step":"C","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"major-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":60,"step":"C","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":60,"step":"C","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.5,"dur":0.5,"midi":59,"step":"B","alter":0,"octave":3,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":2.0,"midi":59,"step":"B","alter":0,"octave":3,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":59,"step":"B","alter":0,"octave":3,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":59,"step":"B","alter":0,"octave":3,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":60,"step":"C","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.0,"dur":1.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.0,"dur":1.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[],"notes":[{"beat":0.0,"dur":3.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.0,"dur":1.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"minor-seventh","bassPc":0,"bassStep":"C","bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor-seventh","bassPc":7,"bassStep":"G","bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":60,"step":"C","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":60,"step":"C","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"major-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":1.0,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":null},{"beat":2.0,"dur":1.0,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.0,"dur":1.0,"midi":null}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":1.0,"dur":0.5,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":1.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":1.0,"dur":0.5,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":1.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":1.0,"dur":0.5,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":1.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[],"notes":[{"beat":0.0,"dur":3.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.0,"dur":1.0,"midi":null}],"beats":4}]},{"id":"it-had-to-be-you","file":"lead-sheets/it-had-to-be-you.musicxml","title":"It Had To Be You","subtitle":"G major · 미디엄 스윙","tempo":168,"feel":"swing","keyLabel":"G major","practice":"E7–A7–D7으로 이어지는 세컨더리 도미넌트 사슬에서 3음과 7음이 반음씩 해결되는 길을 따라가 보세요. 코드가 빨리 바뀌는 곳일수록 음을 줄이고 가이드톤을 먼저 잡는 연습이 효과적입니다.","focus":["세컨더리 도미넌트","가이드톤 해결","턴어라운드"],"fifths":0,"measures":[{"chords":[],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"major-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":2.0,"midi":null}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"major-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":2.0,"midi":null}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":false,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"F","rootAlter":1,"rootPc":6,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":3.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":2.0,"midi":null}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"B","rootAlter":-1,"rootPc":10,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":76,"step":"E","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"major-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"major-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":68,"step":"G","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":2.0,"midi":null}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":3.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":76,"step":"E","alter":0,"octave":5,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":76,"step":"E","alter":0,"octave":5,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"major-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"B","rootAlter":0,"rootPc":11,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"B","rootAlter":-1,"rootPc":10,"kind":"diminished-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.0,"dur":1.0,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":9,"bassStep":"A","bassAlter":0},{"beat":2.0,"rootStep":"A","rootAlter":-1,"rootPc":8,"kind":"diminished-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":9,"bassStep":"A","bassAlter":0},{"beat":2.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":71,"step":"B","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"major-sixth","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":2.0,"midi":null}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"A","rootAlter":0,"rootPc":9,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":null},{"beat":1.0,"dur":1.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"minor-sixth","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":2.0,"midi":null}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"major-sixth","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":1.0,"midi":null}],"beats":4}]},{"id":"im-gonna-sit","file":"lead-sheets/im-gonna-sit-right-down-and-write.musicxml","title":"I’m Gonna Sit Right Down and Write Myself a Letter","subtitle":"B♭ major · 스윙","tempo":152,"feel":"swing","keyLabel":"B♭ major","practice":"B♭–F+의 밝은 출발과 D7–Eb–Cm–F7로 돌아오는 흐름을 비교해 보세요. 증3화음에서는 과하게 달리기보다 멜로디의 반복 동기를 변형하는 편이 곡의 성격과 잘 맞습니다.","focus":["증3화음 색채","동기 반복과 변형","B♭ 메이저 프레이징"],"fifths":-2,"measures":[{"chords":[],"notes":[{"beat":0.0,"dur":2.0,"midi":null},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":-1,"rootPc":10,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":2.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"augmented","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":0.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":1.0,"dur":1.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":1.0,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":-1,"rootPc":10,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":2.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":true}],"beats":4},{"chords":[],"notes":[{"beat":0.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[],"notes":[{"beat":0.0,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":0.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false},{"beat":1.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":3.0,"dur":1.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":true,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":-1,"rootPc":3,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"dominant","bassPc":2,"bassStep":"D","bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"minor-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":1.0,"midi":63,"step":"E","alter":-1,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":63,"step":"E","alter":-1,"octave":4,"tieStart":true,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":63,"step":"E","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":-1,"rootPc":10,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":0.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":1.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"minor","bassPc":8,"bassStep":"A","bassAlter":-1},{"beat":2.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":61,"step":"C","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":64,"step":"E","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.5,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[],"notes":[{"beat":0.0,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":0.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":1.0,"dur":3.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":0.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false},{"beat":1.0,"dur":1.0,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[],"notes":[{"beat":0.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":0.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":true,"tieStop":false},{"beat":1.0,"dur":1.0,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":true,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":true},{"beat":2.5,"dur":0.5,"midi":63,"step":"E","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":63,"step":"E","alter":-1,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":-1,"rootPc":10,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":2.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"augmented","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":0.5,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":1.0,"dur":0.5,"midi":62,"step":"D","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.5,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":-1,"rootPc":10,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":2.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":true,"tieStop":true}],"beats":4},{"chords":[],"notes":[{"beat":0.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[],"notes":[{"beat":0.0,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":0.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false},{"beat":1.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.0,"dur":1.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"D","rootAlter":0,"rootPc":2,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.0,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":true,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":-1,"rootPc":3,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"dominant","bassPc":2,"bassStep":"D","bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":66,"step":"F","alter":1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":69,"step":"A","alter":0,"octave":4,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":-1,"rootPc":3,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.0,"dur":1.0,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"E","rootAlter":0,"rootPc":4,"kind":"diminished-seventh","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":true},{"beat":0.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false},{"beat":1.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":1.5,"dur":0.5,"midi":73,"step":"D","alter":-1,"octave":5,"tieStart":true,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":73,"step":"D","alter":-1,"octave":5,"tieStart":false,"tieStop":true},{"beat":2.5,"dur":0.5,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":true,"tieStop":false},{"beat":3.0,"dur":1.0,"midi":72,"step":"C","alter":0,"octave":5,"tieStart":false,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":-1,"rootPc":10,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"minor-sixth","bassPc":8,"bassStep":"A","bassAlter":-1}],"notes":[{"beat":0.0,"dur":1.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":1.5,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":2.0,"dur":2.0,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":true,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"G","rootAlter":0,"rootPc":7,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":3.0,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":true},{"beat":3.0,"dur":1.0,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":false,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":1.0,"midi":74,"step":"D","alter":0,"octave":5,"tieStart":false,"tieStop":false},{"beat":1.0,"dur":1.0,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.5,"dur":0.5,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":true,"tieStop":false},{"beat":3.0,"dur":1.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":67,"step":"G","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":2.0,"dur":1.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":false}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"B","rootAlter":-1,"rootPc":10,"kind":"major","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":4.0,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":true,"tieStop":true}],"beats":4},{"chords":[{"beat":0.0,"rootStep":"C","rootAlter":0,"rootPc":0,"kind":"minor","bassPc":null,"bassStep":null,"bassAlter":0},{"beat":2.0,"rootStep":"F","rootAlter":0,"rootPc":5,"kind":"dominant","bassPc":null,"bassStep":null,"bassAlter":0}],"notes":[{"beat":0.0,"dur":2.0,"midi":70,"step":"B","alter":-1,"octave":4,"tieStart":false,"tieStop":true},{"beat":2.0,"dur":0.5,"midi":null},{"beat":2.5,"dur":0.5,"midi":63,"step":"E","alter":-1,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.0,"dur":0.5,"midi":65,"step":"F","alter":0,"octave":4,"tieStart":false,"tieStop":false},{"beat":3.5,"dur":0.5,"midi":63,"step":"E","alter":-1,"octave":4,"tieStart":false,"tieStop":false}],"beats":4}]}];
+/* 연습 형식 (코드 차트만으로 솔로 생성) */
+function makeForm(id,title,subtitle,tempo,feel,bars,practice,focus){
+  const PC={C:0,Db:1,D:2,Eb:3,E:4,F:5,Gb:6,G:7,Ab:8,A:9,Bb:10,B:11,"F#":6,"C#":1};
+  const KIND={"":"major","△7":"major-seventh","6":"major-sixth","m":"minor","m7":"minor-seventh","m6":"minor-sixth","7":"dominant","°7":"diminished-seventh","+":"augmented","ø7":"half-diminished"};
+  const measures=bars.map(bar=>({beats:4,notes:[],chords:bar.map(([beat,sym])=>{
+    const m=sym.match(/^([A-G][b#]?)(.*)$/); return {beat,rootStep:m[1][0],rootAlter:0,rootPc:PC[m[1]],kind:KIND[m[2]]||"major",bassPc:null};
+  })}));
+  return {id,title,subtitle,tempo,feel,keyLabel:"",fifths:0,file:"",practice,focus,measures};
+}
+SONGS.push(
+ makeForm("jazz-blues-f","Jazz Blues in F","연습 형식 · 12마디 블루스",160,"swing",
+  [[[0,"F7"]],[[0,"Bb7"]],[[0,"F7"]],[[0,"Cm7"],[2,"F7"]],[[0,"Bb7"]],[[0,"B°7"]],[[0,"F7"],[2,"D7"]],[[0,"Gm7"]],[[0,"C7"]],[[0,"F7"],[2,"D7"]],[[0,"Gm7"],[2,"C7"]],[[0,"F7"],[2,"C7"]]],
+  "블루스에서는 코드톤보다 블루노트와 가이드톤의 움직임이 먼저예요. 4마디 Cm7–F7에서 긴장이 어떻게 쌓이는지 들어보세요.",["블루스 폼","가이드톤","턴어라운드"]),
+ makeForm("rhythm-changes-bb","Rhythm Changes in B♭","연습 형식 · AABA 32마디",208,"swing",
+  Array.from({length:32},(_,i)=>{
+    if(i>=16&&i<24) return [[0,["D7","G7","C7","F7"][(i-16)%4]]];
+    const a=[[[0,"Bb△7"],[2,"G7"]],[[0,"Cm7"],[2,"F7"]],[[0,"Bb△7"],[2,"G7"]],[[0,"Cm7"],[2,"F7"]],[[0,"Fm7"],[2,"Bb7"]],[[0,"Eb△7"],[2,"E°7"]],[[0,"Bb△7"],[2,"G7"]],[[0,"Cm7"],[2,"F7"]]];
+    return a[i%8];
+  }),
+  "빠른 코드 체인지에서는 음을 줄이고 3·7음 해결만으로 폼을 그리는 연습이 핵심이에요. 브리지 도미넌트 사슬에서 밀도를 낮춰 보세요.",["리듬 체인지","빠른 체인지","브리지"]),
+ makeForm("ii-v-i-c","ii–V–I in C","연습 진행 · 8마디 순환",132,"swing",
+  [[[0,"Dm7"]],[[0,"G7"]],[[0,"C△7"]],[[0,"A7"]],[[0,"Dm7"]],[[0,"G7"]],[[0,"C△7"],[2,"A7"]],[[0,"Dm7"],[2,"G7"]]],
+  "가이드톤이 반음씩 해결되는 길을 먼저 귀로 잡고, 그 위에 텐션을 약박에만 얹어 보세요.",["ii–V–I","가이드톤 해결"]),
+ makeForm("minor-ii-v-i-a","Minor ii–V–i in A","연습 진행 · 하모닉 마이너",120,"swing",
+  [[[0,"Bø7"]],[[0,"E7"]],[[0,"Am"]],[[0,"Am"]],[[0,"Dm7"]],[[0,"G7"]],[[0,"C△7"],[2,"Fmaj7".replace("maj7","△7")]],[[0,"Bø7"],[2,"E7"]]],
+  "단조 색채를 하모닉/멜로딕/도리안으로 바꿔 가며 6음과 7음의 색이 어떻게 달라지는지 비교해 보세요.",["단조 ii–V–i","단조 색채"])
+);
+const $ = id => document.getElementById(id);
+const FLAT = ["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
+const SHARP = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const KIND_SUFFIX = {"major":"","major-seventh":"△7","major-sixth":"6","minor":"m","minor-seventh":"m7","minor-sixth":"m6","dominant":"7","diminished-seventh":"°7","augmented":"+","half-diminished":"ø7"};
+const KIND_INTERVALS = {"major":[0,4,7],"major-seventh":[0,4,7,11],"major-sixth":[0,4,7,9],"minor":[0,3,7],"minor-seventh":[0,3,7,10],"minor-sixth":[0,3,7,9],"dominant":[0,4,7,10],"diminished-seventh":[0,3,6,9],"augmented":[0,4,8],"half-diminished":[0,3,6,10]};
+const KIND_SCALE = {"major":[0,2,4,5,7,9,11],"major-seventh":[0,2,4,6,7,9,11],"major-sixth":[0,2,4,7,9,11],"minor":[0,2,3,5,7,9,11],"minor-seventh":[0,2,3,5,7,9,10],"minor-sixth":[0,2,3,5,7,9,11],"dominant":[0,2,4,5,7,9,10],"diminished-seventh":[0,2,3,5,6,8,9,11],"augmented":[0,2,4,6,8,10],"half-diminished":[0,1,3,5,6,8,10]};
+let songIdx = 0, seed = (Math.random()*1e9)|0, solo = [], audio = null, playing = false, highlightTimer = null, scheduledNodes = [];
+
+function song(){ return SONGS[songIdx]; }
+function transpose(){ return +$("transpose").value; }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function pcName(pc){ const names = song().fifths < 0 ? FLAT : SHARP; return names[((pc%12)+12)%12]; }
+function chordSymbol(c){ if(!c) return ""; let s = pcName(c.rootPc + transpose()) + (KIND_SUFFIX[c.kind] ?? c.kind); if(c.bassPc !== null && c.bassPc !== undefined) s += "/" + pcName(c.bassPc + transpose()); return s; }
+function chordAt(mi, beat){
+  const ms = song().measures;
+  for(let i=mi;i>=0;i--){ const cs = ms[i].chords.filter(c=> i<mi || c.beat<=beat+1e-6); if(cs.length) return cs[cs.length-1]; }
+  for(const m of ms) if(m.chords.length) return m.chords[0];
+  return null;
+}
+function nextChord(mi, beat){
+  const ms = song().measures;
+  for(let i=mi;i<ms.length;i++){ const cs = ms[i].chords.filter(c=> i>mi || c.beat>beat+1e-6); if(cs.length) return {chord:cs[0], measure:i}; }
+  return null;
+}
+function chordTones(c, lo=55, hi=88){ const iv = KIND_INTERVALS[c.kind]||[0,4,7]; const out=[]; for(let m=lo;m<=hi;m++) if(iv.includes(((m-c.rootPc-transpose())%12+12)%12)) out.push(m); return out; }
+function scaleTones(c, lo=55, hi=88){ const iv = KIND_SCALE[c.kind]||[0,2,4,5,7,9,11]; const out=[]; for(let m=lo;m<=hi;m++) if(iv.includes(((m-c.rootPc-transpose())%12+12)%12)) out.push(m); return out; }
+function isChordTone(c,m){ return (KIND_INTERVALS[c.kind]||[]).includes(((m-c.rootPc-transpose())%12+12)%12); }
+function guideTones(c){ const iv = KIND_INTERVALS[c.kind]||[0,4,7]; return [iv[1], iv[3]].filter(x=>x!==undefined).map(x=>(c.rootPc+transpose()+x)%12); }
+
+function generateSoloLegacy(){
+  const rnd = mulberry32(seed);
+  const style = $("styleSel").value, diff = +$("diffSel").value;
+  const P = {sing:{rest:.38,long:.65,eighth:.18,chroma:.02,leap:.12},
+             balance:{rest:.22,long:.45,eighth:.38,chroma:.08,leap:.22},
+             bebop:{rest:.07,long:.14,eighth:.82,chroma:.20,leap:.30}}[style];
+  const ms = song().measures, total = ms.length;
+  const notes = []; let prev = 72 + transpose(), prevChordKey = "", direction = 1, repeats = 0;
+  let motifRhythm = null, motifIntervals = null;
+  const headRhythms = ms.map(m=>m.notes.filter(n=>n.midi!==null).map(n=>({beat:n.beat,dur:n.dur})));
+  for(let phraseStart=0; phraseStart<total; phraseStart+=4){
+    const phraseLen = Math.min(4, total-phraseStart);
+    const phraseNotes = [];
+    const reuseMotif = motifRhythm && (phraseStart/4)%2===1 && rnd()<0.75;
+    for(let mi=phraseStart; mi<phraseStart+phraseLen; mi++){
+      const isLastBar = mi===phraseStart+phraseLen-1;
+      const progress = total<=1?0:mi/(total-1);
+      const arc = 67 + transpose() + Math.sin(Math.min(progress/0.72,1)*Math.PI*0.62)*6 - Math.max(0,progress-0.78)*16;
+      let slots = []; // [beat, dur] in beats
+      if($("headBorrow").checked && (mi===0 || mi===Math.floor(total/2)) && headRhythms[mi].length>=2 && style!=="bebop"){
+        slots = headRhythms[mi].filter(s=>s.dur>=0.5).map(s=>[s.beat, Math.min(s.dur,2)]);
+      } else if(reuseMotif && motifRhythm[mi-phraseStart]){
+        slots = motifRhythm[mi-phraseStart].map(s=>[...s]);
+      } else {
+        let pos = 0; // eighth-note units
+        if(rnd()<P.rest && mi!==phraseStart) pos += rnd()<0.5?1:2;
+        while(pos<8){
+          if(isLastBar && pos>=4 && rnd()<0.55) break; // 여백: 프레이즈 끝을 비운다
+          let durU;
+          const r = rnd();
+          if(pos%2===0 && r<P.long) durU = [2,2,3,4][(rnd()*4)|0];
+          else if(r<P.long+P.eighth) durU = 1;
+          else durU = 2;
+          if(diff<=2 && durU===1 && rnd()<0.5) durU = 2;
+          durU = Math.min(durU, 8-pos);
+          slots.push([pos/2, durU/2]);
+          pos += durU;
+          if(rnd()<P.rest*0.35 && pos<7) pos += 1;
+        }
+      }
+      if(phraseStart===0){ motifRhythm = motifRhythm||[]; motifRhythm[mi]=slots.map(s=>[...s]); }
+      for(const [beat,dur] of slots){
+        const c = chordAt(mi,beat); if(!c) continue;
+        const chordKey = c.rootPc+"|"+c.kind+"|"+mi+"|"+beat;
+        const chordChanged = prevChordKey && c.rootPc+"|"+c.kind !== prevChordKey.split("|").slice(0,2).join("|");
+        const strong = Number.isInteger(beat);
+        const phraseEnd = isLastBar && beat>=2;
+        let candidates = (strong||diff<=2) ? chordTones(c,58,83) : scaleTones(c,58,83);
+        if(phraseEnd) candidates = candidates.filter(m=>[3,4,7,9,11].includes(((m-c.rootPc-transpose())%12+12)%12));
+        if(!candidates.length) candidates = chordTones(c,58,83);
+        let best=null,bestScore=-1e9;
+        for(const m of candidates){
+          let s = rnd()*2.2;
+          const dist = Math.abs(m-prev);
+          s -= dist*0.55; if(dist===0) s -= repeats>=1?4:0.6;
+          if(dist>=5 && dist<=9) s += P.leap*4; if(dist>12) s -= 6;
+          s -= Math.abs(m-arc)*0.22;
+          if((m-prev)*direction>0) s += 0.8;
+          if(strong && isChordTone(c,m)) s += 3;
+          if(chordChanged && guideTones(c).includes(((m%12)+12)%12)) s += 3.2;
+          if(chordChanged && Math.abs(m-prev)===1) s += 2.4; // 가이드톤 반음 해결
+          if(!strong && diff>=4 && [2,6,9,11].includes(((m-c.rootPc-transpose())%12+12)%12)) s += 0.9; // 텐션은 약박에
+          if(m<62||m>81) s -= 3;
+          if(s>bestScore){bestScore=s;best=m;}
+        }
+        let midi = best, role = isChordTone(c,midi)?"chord":"scale";
+        // 비밥 감싸기/크로매틱 접근: 약박 8분음표를 다음 코드톤의 반음 아래로
+        if(style==="bebop" && !strong && dur<=0.5 && rnd()<P.chroma+diff*0.02){
+          const nx = nextChord(mi,beat);
+          if(nx){ const targets = chordTones(nx.chord,62,84); const t = targets.reduce((a,b)=>Math.abs(b-prev)<Math.abs(a-prev)?b:a,targets[0]); midi = t-1; role="approach"; }
+        }
+        if(midi===prev) repeats++; else repeats=0;
+        if(midi!==prev) direction = Math.sign(midi-prev)||direction;
+        const note = {measure:mi, beat, dur: phraseEnd?Math.max(dur,1.5):dur, midi, role};
+        notes.push(note); phraseNotes.push(note); prev=midi; prevChordKey=chordKey;
+      }
+    }
+    if(phraseStart===0) motifIntervals = phraseNotes.slice(1).map((n,i)=>n.midi-phraseNotes[i].midi);
+  }
+  solo = notes;
+  $("seedLabel").textContent = "seed " + seed + " · " + notes.length + " notes";
+  return notes;
+}
+
+/* ===== 프레이즈 문법 엔진 v2 =====
+   의도(프레이즈 역할) → 호흡·밀도 예산 → 음 선택 순서로 생성한다.
+   레거시(음 단위 확률)와의 A/B 비교를 위해 두 엔진을 모두 둔다. */
+function scaleIntervalsFor(c){
+  const minorSel = (document.getElementById("minorSel")||{}).value || "auto";
+  if(c.kind==="minor" || c.kind==="minor-seventh" || c.kind==="minor-sixth"){
+    let mode = minorSel;
+    if(mode==="auto") mode = (song().id==="black-orpheus" || c.kind==="minor") ? "harmonic" : "dorian";
+    if(mode==="harmonic") return [0,2,3,5,7,8,11];
+    if(mode==="melodic") return [0,2,3,5,7,9,11];
+    return [0,2,3,5,7,9,10];
+  }
+  return KIND_SCALE[c.kind]||[0,2,4,5,7,9,11];
+}
+function scaleTones2(c,lo,hi){ const iv=scaleIntervalsFor(c),out=[]; for(let m=lo;m<=hi;m++) if(iv.includes(((m-c.rootPc-transpose())%12+12)%12)) out.push(m); return out; }
+
+const RHYTHM_PATTERNS = {
+  sparse: [[[0,2],[2,1],[3,1]],[[0,1.5],[1.5,.5],[2,2]],[[.5,.5],[1,2],[3,1]],[[0,1],[1,1],[2,2]],[[1,1],[2,1],[3,1]],[[0,2],[3,1]]],
+  medium: [[[0,1],[1,.5],[1.5,.5],[2,1],[3,1]],[[0,.5],[.5,.5],[1,1],[2,1.5],[3.5,.5]],[[0,1.5],[1.5,.5],[2,.5],[2.5,.5],[3,1]],[[.5,.5],[1,1],[2,.5],[2.5,.5],[3,1]],[[0,1],[2,.5],[2.5,.5],[3,.5],[3.5,.5]]],
+  dense:  [[[0,.5],[.5,.5],[1,.5],[1.5,.5],[2,1],[3,.5],[3.5,.5]],[[0,.5],[.5,.5],[1,.5],[1.5,.5],[2,.5],[2.5,.5],[3,1]],[[0,1],[1,.5],[1.5,.5],[2,.5],[2.5,.5],[3,.5],[3.5,.5]],[[.5,.5],[1,.5],[1.5,.5],[2,1],[3,.5],[3.5,.5]]]
+};
+function generateSoloPhrase(){
+  const rnd=mulberry32(seed), style=$("styleSel").value, diff=+$("diffSel").value, density=+$("density").value;
+  const ms=song().measures, total=ms.length, notes=[];
+  const basePerBar={sing:2.1,balance:3.3,bebop:5.0}[style];
+  const targetPerBar=Math.max(1.2,Math.min(7,basePerBar*density/5));
+  const eighthCap=style==="bebop"?8:6;
+  let prev=70+transpose(), direction=1, pendingTarget=null, motif=null;
+  const roles=["call","response","sequence","landing"];
+  for(let ps=0;ps<total;ps+=4){
+    const plen=Math.min(4,total-ps), phraseIdx=ps/4;
+    const role=ps+plen>=total?"landing":roles[phraseIdx%4];
+    const densityMul={call:.85,response:1,sequence:1.12,landing:.72}[role];
+    const budget=Math.round(targetPerBar*plen*densityMul);
+    const phraseNotes=[];
+    // 프레이즈 리듬 계획: 마디별 패턴을 예산에 맞춰 고른다
+    const barSlots=[];
+    for(let k=0;k<plen;k++){
+      const mi=ps+k, isLast=k===plen-1;
+      let slots;
+      if(isLast){
+        // 착지 마디: 준비된 긴 음 + 호흡, 또는 다음 프레이즈 픽업
+        slots = rnd()<0.72 ? [[0,2.5]] : [[0,1.5],[3.5,.5]];
+        if(role==="sequence") slots=[[0,.5],[.5,.5],[1,1],[2,2]];
+      } else if(role==="response" && motif && motif[k]){
+        slots=motif[k].map(s=>[...s]); // 질문의 리듬을 되받아 답한다
+      } else {
+        const pool = targetPerBar<2.6?RHYTHM_PATTERNS.sparse:targetPerBar<4.4?RHYTHM_PATTERNS.medium:RHYTHM_PATTERNS.dense;
+        slots=pool[(rnd()*pool.length)|0].map(s=>[...s]);
+        if(k===0 && phraseIdx>0 && rnd()<0.4) slots=slots.filter(s=>s[0]>=0.5); // 호흡 뒤 늦게 들어오기
+      }
+      barSlots.push(slots);
+    }
+    if(phraseIdx===0) motif=barSlots.map(b=>b.map(s=>[...s]));
+    let count=0;
+    for(let k=0;k<plen;k++){
+      const mi=ps+k, isLast=k===plen-1;
+      const progress=total<=1?0:mi/(total-1);
+      const arc=67+transpose()+Math.sin(Math.min(progress/0.72,1)*Math.PI*0.62)*6-Math.max(0,progress-0.78)*14;
+      for(const [beat,dur] of barSlots[k]){
+        if(count>=budget && !isLast) break;
+        const c=chordAt(mi,beat); if(!c) continue;
+        const strong=Number.isInteger(beat), landing=isLast&&dur>=1.5;
+        let midi, role2;
+        if(pendingTarget!==null){ midi=pendingTarget; pendingTarget=null; role2="resolution"; }
+        else{
+          let candidates;
+          if(landing) candidates=chordTones(c,60,82).filter(m=>[3,4,7,9,11].includes(((m-c.rootPc-transpose())%12+12)%12));
+          else if(strong) candidates=chordTones(c,58,83); // 강박은 코드톤/가이드톤만
+          else candidates=scaleTones2(c,58,83);
+          if(!candidates.length) candidates=chordTones(c,58,83);
+          let best=candidates[0],bs=-1e9;
+          for(const m of candidates){
+            let s=rnd()*1.6, dist=Math.abs(m-prev);
+            s-=dist*0.6; if(dist===0)s-=1.2; if(dist>9)s-=5;
+            s-=Math.abs(m-arc)*0.25;
+            if((m-prev)*direction>0)s+=0.7;
+            if(guideTones(c).includes(((m%12)+12)%12))s+=strong?2.2:0.8;
+            if(Math.abs(m-prev)===1 && strong)s+=1.6; // 반음 해결
+            if(!strong&&diff>=4&&[2,6,9,11].includes(((m-c.rootPc-transpose())%12+12)%12))s+=0.7;
+            if(m<62||m>81)s-=3;
+            if(s>bs){bs=s;best=m;}
+          }
+          midi=best; role2=isChordTone(c,midi)?"chord":"scale";
+          // 크로매틱 접근은 다음 음(해결 목표)이 확정될 때만 허용
+          if(style==="bebop"&&!strong&&dur<=0.5&&rnd()<0.16+diff*0.02){
+            const nx=nextChord(mi,beat);
+            if(nx){ const tg=chordTones(nx.chord,62,82); const t=tg.reduce((a,b)=>Math.abs(b-prev)<Math.abs(a-prev)?b:a,tg[0]);
+              if(Math.abs(t-prev)<=7){ midi=t-1; pendingTarget=t; role2="approach"; } }
+          }
+        }
+        if(midi!==prev)direction=Math.sign(midi-prev)||direction;
+        const vel=Math.round(74+Math.sin(progress*Math.PI)*22+(strong?6:0)+(landing?-4:0));
+        const note={measure:mi,beat,dur,midi,role:role2,vel,gate:landing?0.98:dur<=0.5?0.82:0.92,phrase:phraseIdx,phraseRole:role};
+        notes.push(note); phraseNotes.push(note); prev=midi; count++;
+      }
+    }
+  }
+  solo=notes;
+  const repaired=repairSolo(notes,eighthCap);
+  $("seedLabel").textContent="seed "+seed+" · "+notes.length+" notes"+(repaired?" · 자동수리 "+repaired+"곳":"");
+  return notes;
+}
+/* 어색함 탐지 + 자동 수리: 규칙 위반을 세고, 고칠 수 있는 것은 고친다 */
+function auditSolo(notes){
+  let strong=0,strongChord=0,unresolved=0,maxRun=0,run=0,longUnprepared=0,longNotes=0,gaps=0;
+  for(let i=0;i<notes.length;i++){
+    const n=notes[i],c=chordAt(n.measure,n.beat); if(!c)continue;
+    if(Number.isInteger(n.beat)){ strong++; if(isChordTone(c,n.midi))strongChord++;
+      else{ const nx=notes[i+1]; if(!nx||Math.abs(nx.midi-n.midi)>2)unresolved++; } }
+    if(n.dur<=0.5){run++;maxRun=Math.max(maxRun,run);}else run=0;
+    if(n.dur>=2){ longNotes++; const pv=notes[i-1];
+      if(!isChordTone(c,n.midi)||(pv&&Math.abs(n.midi-pv.midi)>9&&n.beat!==0))longUnprepared++; }
+    const nx=notes[i+1];
+    if(nx){ const gap=(nx.measure*4+nx.beat)-(n.measure*4+n.beat+n.dur); if(gap>=0.5)gaps++; }
+  }
+  const bars=song().measures.length;
+  const perBarN=notes.length/bars, breathPer4=gaps/(bars/4);
+  const score=Math.max(0,Math.round(100-unresolved*6-longUnprepared*5-Math.max(0,maxRun-6)*2-(strong?(1-strongChord/strong)*30:0)-Math.max(0,perBarN-4.2)*6-Math.max(0,1-breathPer4)*8));
+  return {strongChordPct:strong?Math.round(strongChord/strong*100):100,unresolved,maxRun,longNotes,longUnprepared,gaps,perBar:(notes.length/bars).toFixed(1),score};
+}
+function repairSolo(notes,eighthCap){
+  let fixes=0;
+  for(let i=0;i<notes.length;i++){
+    const n=notes[i],c=chordAt(n.measure,n.beat); if(!c)continue;
+    if(Number.isInteger(n.beat)&&!isChordTone(c,n.midi)){
+      const nx=notes[i+1];
+      if(!nx||Math.abs(nx.midi-n.midi)>2){ const tg=chordTones(c,58,83); n.midi=tg.reduce((a,b)=>Math.abs(b-n.midi)<Math.abs(a-n.midi)?b:a,tg[0]); n.role="repaired"; fixes++; }
+    }
+  }
+  // 연속 8분 상한 초과 구간은 중간 음을 늘려 호흡을 만든다
+  let run=0;
+  for(let i=0;i<notes.length;i++){
+    if(notes[i].dur<=0.5){ run++; if(run>eighthCap){ notes[i].dur=1; run=0; fixes++; } } else run=0;
+  }
+  return fixes;
+}
+function renderAudit(){
+  const a=auditSolo(solo), mode=$("engineSel").value;
+  $("audit").innerHTML="<b style='color:var(--ink)'>어색함 탐지</b> · 엔진 "+(mode==="phrase"?"프레이즈 문법 v2":"레거시 비교")+
+   " · 점수 <b style='color:var(--amber2)'>"+a.score+"/100</b> · 강박 코드톤 "+a.strongChordPct+"% · 미해결 텐션 "+a.unresolved+
+   " · 최대 연속 8분 "+a.maxRun+"개 · 준비 없는 긴 음 "+a.longUnprepared+"/"+a.longNotes+
+   " · 호흡 간격 "+a.gaps+"회 · 마디당 "+a.perBar+"음"+
+   "<br>점수는 규칙 준수 지표이며 청취 품질 자체를 보장하지 않습니다. "+(mode==="legacy"?"같은 시드로 프레이즈 문법 v2와 번갈아 들어보면 밀도·호흡·착지의 차이를 비교할 수 있어요.":"");
+}
+function generateSolo(){
+  const notes = $("engineSel").value==="legacy" ? generateSoloLegacy() : generateSoloPhrase();
+  renderAudit();
+  return notes;
+}
+
+function bassNotesFor(mi){
+  const out=[]; const _bs=$("bassSel")?$("bassSel").value:"auto"; const feel=["swing","bossa","ballad","latin","funk"].includes(_bs)?_bs:song().feel;
+  const rootMidi = c => { let r = 36 + ((c.bassPc!==null&&c.bassPc!==undefined?c.bassPc:c.rootPc)+transpose()); r = 36 + (((r-36)%12)+12)%12; if(r<36)r+=12; if(r>47)r-=12; return r; };
+  if(feel==="ballad"){
+    for(const [beat,off,dur] of [[0,0,1.8],[2,7,1.2],[3.5,11,0.5]]){ const c=chordAt(mi,beat); if(c) out.push({measure:mi,beat,dur,midi:rootMidi(c)+off}); }
+    return out;
+  }
+  if(feel==="latin"){
+    for(const [beat,off] of [[1.5,0],[3.5,7]]){ const c=chordAt(mi,beat); if(c) out.push({measure:mi,beat,dur:0.9,midi:rootMidi(c)+off}); }
+    const c0=chordAt(mi,0); if(c0)out.push({measure:mi,beat:0,dur:0.4,midi:rootMidi(c0)+12});
+    return out.sort((a,b)=>a.beat-b.beat);
+  }
+  if(feel==="funk"){
+    for(const [beat,off] of [[0,0],[0.75,12],[1.5,0],[2.5,7],[3.25,10]]){ const c=chordAt(mi,beat); if(c) out.push({measure:mi,beat,dur:0.32,midi:rootMidi(c)+off}); }
+    return out;
+  }
+  if(feel==="bossa"){
+    for(const [beat,off] of [[0,0],[1.5,7],[2,0],[3.5,7]]){ const c=chordAt(mi,beat); if(c) out.push({measure:mi,beat,dur:beat%1?0.5:1.4,midi:rootMidi(c)+off}); }
+    return out;
+  }
+  let prevRoot=null;
+  for(let beat=0;beat<4;beat++){
+    const c=chordAt(mi,beat); if(!c) continue; const root=rootMidi(c);
+    let midi=root;
+    if(beat===1) midi=root+7;
+    if(beat===2) midi=root+(Math.abs(root-prevRoot)>5?0:12)- (root>43?12:0);
+    if(beat===3){ const nx=nextChord(mi,3.5)||nextChord(mi,beat); const target=nx?rootMidi(nx.chord):root; midi=target+(target>=root?-1:1); if(Math.abs(midi-root)>11)midi=root+7; }
+    out.push({measure:mi,beat,dur:0.95,midi}); prevRoot=root;
+  }
+  return out;
+}
+function compVoicing(c){
+  const iv=KIND_INTERVALS[c.kind]||[0,4,7]; const pcs=[iv[1],iv[3]??iv[2],2].filter(x=>x!==undefined).map(x=>(c.rootPc+transpose()+x)%12);
+  return pcs.map(pc=>{ let m=60+pc; while(m>71)m-=12; while(m<55)m+=12; return m; });
+}
+
+const STEP_IDX={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
+function spell(midi){
+  const flat=song().fifths<0;
+  const names=flat?[["C",0],["D",-1],["D",0],["E",-1],["E",0],["F",0],["G",-1],["G",0],["A",-1],["A",0],["B",-1],["B",0]]
+                  :[["C",0],["C",1],["D",0],["D",1],["E",0],["F",0],["F",1],["G",0],["G",1],["A",0],["A",1],["B",0]];
+  const pc=((midi%12)+12)%12, [step,alter]=names[pc];
+  const octave=Math.floor((midi-alter)/12)-1;
+  return {step,alter,octave,idx:octave*7+STEP_IDX[step]};
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function renderScore(){
+  const ms=song().measures, perSystem=4, systems=Math.ceil(ms.length/perSystem);
+  const W=1120, sysH=158, H=systems*sysH+24, left=54, right=18, mw=(W-left-right)/perSystem;
+  const view=$("viewSel").value; let out=[`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`];
+  const E4=4*7+2;
+  function noteSvg(x,y,midi,dur,color,scale=1){
+    const sp=spell(midi); const hollow=dur>=2;
+    let s="";
+    // ledger lines
+    const topIdx=5*7+3, botIdx=E4; // F5 / E4
+    for(let idx=botIdx-2; idx>=sp.idx; idx-=2){ const ly=y+(sp.idx-idx)*5; s+=`<line x1="${x-11*scale}" x2="${x+11*scale}" y1="${ly}" y2="${ly}" stroke="#555" stroke-width="1.2"/>`; }
+    for(let idx=topIdx+2; idx<=sp.idx; idx+=2){ const ly=y+(sp.idx-idx)*5; s+=`<line x1="${x-11*scale}" x2="${x+11*scale}" y1="${ly}" y2="${ly}" stroke="#555" stroke-width="1.2"/>`; }
+    if(sp.alter!==0) s+=`<text x="${x-17*scale}" y="${y+5}" font-size="${17*scale}" fill="${color}">${sp.alter>0?"♯":"♭"}</text>`;
+    s+=`<ellipse cx="${x}" cy="${y}" rx="${8*scale}" ry="${5.6*scale}" transform="rotate(-18 ${x} ${y})" fill="${hollow?"#f7f0dd":color}" stroke="${color}" stroke-width="1.8"/>`;
+    if(dur<4){ const up=midi<71; const sx=x+(up?7.4*scale:-7.4*scale), sy2=y+(up?-38*scale:38*scale);
+      s+=`<line x1="${sx}" x2="${sx}" y1="${y}" y2="${sy2}" stroke="${color}" stroke-width="1.7"/>`;
+      if(dur<1) s+=`<path d="M ${sx} ${sy2} q ${up?11:-11} ${up?5:-5} ${up?9:-9} ${up?17:-17}" fill="none" stroke="${color}" stroke-width="1.7"/>`;
+    }
+    return s;
+  }
+  for(let sys=0;sys<systems;sys++){
+    const top=18+sys*sysH, staffTop=top+44;
+    out.push(`<text x="8" y="${staffTop+34}" font-size="52" fill="#333">𝄞</text>`);
+    for(let l=0;l<5;l++) out.push(`<line x1="${left}" x2="${W-right}" y1="${staffTop+l*10}" y2="${staffTop+l*10}" stroke="#8b8574" stroke-width="1.1"/>`);
+    for(let k=0;k<perSystem;k++){
+      const mi=sys*perSystem+k; if(mi>=ms.length) break;
+      const x0=left+k*mw;
+      out.push(`<rect id="bar-${mi}" x="${x0+1}" y="${top+8}" width="${mw-2}" height="${sysH-28}" rx="8" fill="transparent"/>`);
+      out.push(`<line x1="${x0}" x2="${x0}" y1="${staffTop}" y2="${staffTop+40}" stroke="#8b8574"/>`);
+      out.push(`<text x="${x0+4}" y="${top+16}" font-size="11" fill="#8a7a55">${mi+1}</text>`);
+      for(const c of ms[mi].chords) out.push(`<text x="${x0+14+(c.beat/4)*(mw-28)}" y="${top+34}" font-size="17" font-weight="700" fill="#7a4a12">${esc(chordSymbol(c))}</text>`);
+      const xFor=beat=>x0+18+(beat/4)*(mw-36);
+      const yFor=midi=>staffTop+40-(spell(midi).idx-E4)*5;
+      if(view!=="solo"&&view!=="hide") for(const n of ms[mi].notes){ if(n.midi===null) continue; const m=n.midi+transpose(); out.push(noteSvg(xFor(n.beat),yFor(m),m,n.dur,"#8a8f98",0.82)); }
+      if(view!=="head"&&view!=="hide"){
+        const barNotes=solo.filter(n=>n.measure===mi);
+        const roleLabel={call:"질문",response:"대답",sequence:"시퀀스",landing:"착지"}[barNotes[0]?.phraseRole];
+        if(roleLabel&&mi%4===0)out.push(`<text x="${x0+4}" y="${top+118}" font-size="11" fill="#2e7d72">${roleLabel} 프레이즈</text>`);
+        for(const n of barNotes){ const col=n.role==="approach"?"#c0392b":n.role==="resolution"?"#27864a":n.role==="scale"?"#2e7d72":"#d9822b";
+          out.push(noteSvg(xFor(n.beat),yFor(n.midi),n.midi,n.dur,col,1)); }
+      }
+    }
+    out.push(`<line x1="${W-right}" x2="${W-right}" y1="${staffTop}" y2="${staffTop+40}" stroke="#8b8574"/>`);
+  }
+  out.push("</svg>");
+  $("score").innerHTML=out.join("");
+}
+
+function ensureAudio(){
+  if(audio) return audio;
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const master=ctx.createGain(); master.gain.value=0.9;
+  const comp=ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+  const noiseBuf=ctx.createBuffer(1,ctx.sampleRate*0.5,ctx.sampleRate);
+  const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  audio={ctx,master,noiseBuf}; return audio;
+}
+function freq(m){return 440*Math.pow(2,(m-69)/12);}
+function tone(midi,t,dur,{type="triangle",gain=0.16,attack=0.01,release=0.08,vibrato=0,cutoff=3200}={}){
+  const {ctx,master}=audio; const o=ctx.createOscillator(), g=ctx.createGain(), f=ctx.createBiquadFilter();
+  o.type=type; o.frequency.value=freq(midi); f.type="lowpass"; f.frequency.value=cutoff;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gain,t+attack);
+  g.gain.setTargetAtTime(gain*0.55,t+attack,Math.max(dur*0.35,0.05));
+  g.gain.setTargetAtTime(0.0001,t+Math.max(dur-release,0.03),release/3);
+  if(vibrato&&dur>0.45){ const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=5.2; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(vibrato,t+Math.min(dur*0.6,0.7)); lfo.connect(lg); lg.connect(o.frequency); lfo.start(t); lfo.stop(t+dur+0.1); scheduledNodes.push(lfo); }
+  o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.15); scheduledNodes.push(o);
+}
+function noiseHit(t,dur,gain,filterFreq,type="highpass"){
+  const {ctx,master,noiseBuf}=audio; const src=ctx.createBufferSource(); src.buffer=noiseBuf;
+  const f=ctx.createBiquadFilter(); f.type=type; f.frequency.value=filterFreq;
+  const g=ctx.createGain(); g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  src.connect(f); f.connect(g); g.connect(master); src.start(t); src.stop(t+dur+0.02); scheduledNodes.push(src);
+}
+function kick(t,gain=0.10){ const {ctx,master}=audio; const o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.setValueAtTime(120,t); o.frequency.exponentialRampToValueAtTime(48,t+0.12); g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.16); o.connect(g);g.connect(master);o.start(t);o.stop(t+0.2);scheduledNodes.push(o); }
+
+function play(){
+  stop(true);
+  const {ctx}=ensureAudio(); ctx.resume();
+  const ms=song().measures;
+  let lo=parseInt($("loopStart").value)||0, hi=parseInt($("loopEnd").value)||0;
+  lo=lo>0?Math.min(lo,ms.length)-1:0; hi=hi>0?Math.min(hi,ms.length)-1:ms.length-1;
+  if(hi<lo)hi=lo;
+  const range=[]; for(let i=lo;i<=hi;i++)range.push(i);
+  const seq=$("seqSel").value.split("-");
+  let bpm0=+$("tempo").value;
+  let t=ctx.currentTime+0.08; const startAt=t;
+  const beat0=60/bpm0;
+  if($("countIn").checked){ for(let i=0;i<4;i++) noiseHit(t+i*beat0,0.05,i===0?0.20:0.12,2500); t+=4*beat0; }
+  const chorusMap=[];
+  seq.forEach((section,ci)=>{
+    const bpm=bpm0+($("ramp").checked?ci*4:0), beatDur=60/bpm;
+    const feelNow=["swing","bossa","ballad","latin","funk"].includes($("bassSel").value)?$("bassSel").value:song().feel; const swing=(feelNow==="bossa"||feelNow==="latin"||feelNow==="funk")?0.5:(bpm>200?0.56:bpm>150?0.60:0.64);
+    const base=t; chorusMap.push({start:base,beatDur,range});
+    const pos=new Map(range.map((mi,i)=>[mi,i]));
+    const at=(mi,beat)=>{ const abs=pos.get(mi)*4+beat, frac=abs-Math.floor(abs); return base+(abs+(frac===0.5?swing-0.5:0))*beatDur; };
+    for(const mi of range){
+      for(const n of bassNotesFor(mi)) tone(n.midi,at(mi,n.beat),n.dur*beatDur,{type:"sine",gain:0.30,cutoff:900,attack:0.008});
+      const hits=feelNow==="bossa"||feelNow==="latin"?[0,1.5,2,3.5]:feelNow==="funk"?[0.5,2.5,3.5]:[0,2.5];
+      for(const h of hits){ const c=chordAt(mi,h); if(c) for(const m of compVoicing(c)) tone(m,at(mi,h),0.42*beatDur,{type:"triangle",gain:0.055,cutoff:2200}); }
+      if(feelNow==="bossa"||feelNow==="latin"){
+        for(let e=0;e<8;e++) noiseHit(at(mi,e/2),0.035,e%2?0.035:0.055,7000);
+        kick(at(mi,0),0.10); kick(at(mi,2),0.10); noiseHit(at(mi,1.5),0.05,0.06,1800,"bandpass"); noiseHit(at(mi,3.5),0.05,0.06,1800,"bandpass");
+      } else {
+        for(const b of [0,1,1.5,2,3,3.5]) noiseHit(at(mi,b),b%1?0.04:0.09,b%1?0.05:0.10,6500);
+        kick(at(mi,0),0.045); kick(at(mi,2),0.045);
+        noiseHit(at(mi,1),0.07,0.045,1900,"bandpass"); noiseHit(at(mi,3),0.07,0.045,1900,"bandpass");
+        if((pos.get(mi)+1)%4===0) noiseHit(at(mi,3.5),0.12,0.07,1600,"bandpass"); // 프레이즈 끝 필인
+      }
+    }
+    if(section==="head"){
+      for(const mi of range) for(const n of ms[mi].notes){ if(n.midi===null)continue;
+        tone(n.midi+transpose(),at(mi,n.beat),Math.max(n.dur*beatDur*0.92,0.12),{type:"sawtooth",gain:0.085,cutoff:2100,vibrato:4}); }
+    } else {
+      for(const n of solo){ if(!pos.has(n.measure))continue;
+        if($("trade").checked && Math.floor(pos.get(n.measure)/4)%2===1) continue; // 내 차례: 반주만
+        tone(n.midi,at(n.measure,n.beat),Math.max(n.dur*beatDur*(n.gate||0.92),0.10),
+          {type:"sawtooth",gain:0.055+((n.vel||86)-60)/500,cutoff:2400,vibrato:5}); }
+    }
+    t=base+range.length*4*beatDur;
+  });
+  playing=true; $("playBtn").disabled=true; $("stopBtn").disabled=false;
+  const endAt=t;
+  highlightTimer=setInterval(()=>{
+    if(!playing)return;
+    const now=ctx.currentTime;
+    if(now>=endAt){stop();return;}
+    let mi=range[0];
+    for(const ch of chorusMap){ if(now>=ch.start){ const idx=Math.min(range.length-1,Math.max(0,Math.floor((now-ch.start)/ch.beatDur/4))); mi=range[idx]; } }
+    document.querySelectorAll("[id^='bar-']").forEach(el=>el.setAttribute("fill","transparent"));
+    const el=document.getElementById("bar-"+mi); if(el)el.setAttribute("fill","rgba(240,179,94,.28)");
+  },120);
+}
+function stop(silent){
+  playing=false; if(highlightTimer)clearInterval(highlightTimer);
+  for(const n of scheduledNodes){ try{n.stop()}catch(e){} } scheduledNodes=[];
+  $("playBtn").disabled=false; $("stopBtn").disabled=true;
+  document.querySelectorAll("[id^='bar-']").forEach(el=>el.setAttribute("fill","transparent"));
+}
+
+/* MIDI export (format 0, solo + bass + comping) */
+function vlq(n){ const b=[n&0x7f]; n>>=7; while(n){b.unshift((n&0x7f)|0x80);n>>=7;} return b; }
+function downloadMidi(){
+  const ppq=480, bpm=+$("tempo").value, events=[];
+  const add=(tick,bytes)=>events.push({tick,bytes});
+  add(0,[0xff,0x51,0x03,...(()=>{const mpq=Math.round(60000000/bpm);return [(mpq>>16)&255,(mpq>>8)&255,mpq&255]})()]);
+  const note=(absBeat,dur,midi,ch,vel)=>{ const on=Math.round(absBeat*ppq), off=Math.round((absBeat+dur)*ppq); add(on,[0x90|ch,midi,vel]); add(off,[0x80|ch,midi,0]); };
+  for(const n of solo) note(n.measure*4+n.beat,n.dur*0.92,n.midi,0,92);
+  for(let mi=0;mi<song().measures.length;mi++){
+    for(const n of bassNotesFor(mi)) note(mi*4+n.beat,n.dur,n.midi,1,88);
+    for(const h of [0,2.5]){ const c=chordAt(mi,h); if(c) for(const m of compVoicing(c)) note(mi*4+h,0.4,m,2,52); }
+  }
+  events.sort((a,b)=>a.tick-b.tick||a.bytes[0]-b.bytes[0]);
+  let last=0; const track=[];
+  for(const e of events){ track.push(...vlq(e.tick-last),...e.bytes); last=e.tick; }
+  track.push(0,0xff,0x2f,0);
+  const bytes=[0x4d,0x54,0x68,0x64,0,0,0,6,0,0,0,1,(ppq>>8)&255,ppq&255,0x4d,0x54,0x72,0x6b,(track.length>>24)&255,(track.length>>16)&255,(track.length>>8)&255,track.length&255,...track];
+  const blob=new Blob([new Uint8Array(bytes)],{type:"audio/midi"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=song().id+"-solo-seed"+seed+".mid"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+/* MusicXML 불러오기 (브라우저 안에서만 파싱, 서버 전송 없음) */
+async function importMusicXml(file){
+  const text=await file.text();
+  const doc=new DOMParser().parseFromString(text,"application/xml");
+  const part=doc.querySelector("part"); if(!part) throw new Error("part 없음");
+  const STEP_PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  let divisions=256,fifths=0; const measures=[];
+  for(const meas of part.querySelectorAll(":scope > measure")){
+    let cursor=0; const chords=[],notes=[];
+    for(const el of meas.children){
+      if(el.tagName==="attributes"){
+        const d=el.querySelector("divisions"); if(d)divisions=+d.textContent;
+        const f=el.querySelector("key > fifths"); if(f)fifths=+f.textContent;
+      }else if(el.tagName==="harmony"){
+        const rs=el.querySelector("root > root-step")?.textContent||"C";
+        const ra=+(el.querySelector("root > root-alter")?.textContent||0);
+        const kind=el.querySelector("kind")?.textContent||"major";
+        const bs=el.querySelector("bass > bass-step")?.textContent;
+        const ba=+(el.querySelector("bass > bass-alter")?.textContent||0);
+        chords.push({beat:cursor,rootStep:rs,rootAlter:ra,rootPc:(STEP_PC[rs]+ra+12)%12,kind,
+          bassPc:bs?(STEP_PC[bs]+ba+12)%12:null,bassStep:bs||null,bassAlter:ba});
+      }else if(el.tagName==="note"){
+        const dur=(+(el.querySelector("duration")?.textContent||0))/divisions;
+        if(el.querySelector("chord"))continue;
+        if(el.querySelector("rest"))notes.push({beat:cursor,dur,midi:null});
+        else{ const st=el.querySelector("pitch > step")?.textContent||"C";
+          const al=+(el.querySelector("pitch > alter")?.textContent||0);
+          const oc=+(el.querySelector("pitch > octave")?.textContent||4);
+          notes.push({beat:cursor,dur,midi:12*(oc+1)+STEP_PC[st]+al,step:st,alter:al,octave:oc}); }
+        cursor+=dur;
+      }else if(el.tagName==="backup"){cursor-=(+(el.querySelector("duration")?.textContent||0))/divisions;}
+      else if(el.tagName==="forward"){cursor+=(+(el.querySelector("duration")?.textContent||0))/divisions;}
+    }
+    measures.push({chords,notes,beats:4});
+  }
+  const title=doc.querySelector("work-title")?.textContent||file.name.replace(/\.(musicxml|xml)$/i,"");
+  SONGS.push({id:"imported-"+Date.now(),title,subtitle:"불러온 리드시트 · "+measures.length+"마디",
+    tempo:140,feel:"swing",keyLabel:"",fifths,file:"",measures,
+    practice:"불러온 곡입니다. 코드 기호가 원본과 같은지, 슬래시 베이스가 표시되는지 먼저 확인해 보세요.",
+    focus:["불러온 곡"]});
+  songIdx=SONGS.length-1;
+  $("songSel").innerHTML=SONGS.map((s,i)=>`<option value="${i}">${esc(s.title)}</option>`).join("");
+  $("songSel").value=songIdx; refresh();
+}
+function downloadBlob(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+function exportMusicXml(){
+  const div=4; let out=['<?xml version="1.0" encoding="UTF-8"?>','<score-partwise version="3.1">',
+   '<part-list><score-part id="P1"><part-name>Solo</part-name></score-part></part-list>','<part id="P1">'];
+  song().measures.forEach((m,mi)=>{
+    out.push(`<measure number="${mi+1}">`);
+    if(mi===0)out.push(`<attributes><divisions>${div}</divisions><key><fifths>${song().fifths||0}</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>`);
+    const events=[];
+    for(const c of m.chords)events.push({beat:c.beat,xml:`<harmony><root><root-step>${pcName(c.rootPc+transpose())[0]}</root-step></root><kind>${c.kind}</kind></harmony>`});
+    let cursor=0;
+    const notes=solo.filter(n=>n.measure===mi).sort((a,b)=>a.beat-b.beat);
+    for(const n of notes){
+      if(n.beat>cursor)events.push({beat:cursor,xml:`<note><rest/><duration>${Math.round((n.beat-cursor)*div)}</duration><voice>1</voice></note>`});
+      const sp=spell(n.midi);
+      events.push({beat:n.beat,xml:`<note><pitch><step>${sp.step}</step>${sp.alter?`<alter>${sp.alter}</alter>`:""}<octave>${sp.octave}</octave></pitch><duration>${Math.max(1,Math.round(n.dur*div))}</duration><voice>1</voice></note>`});
+      cursor=Math.max(cursor,n.beat+n.dur);
+    }
+    if(cursor<4)events.push({beat:cursor,xml:`<note><rest/><duration>${Math.round((4-cursor)*div)}</duration><voice>1</voice></note>`});
+    events.sort((a,b)=>a.beat-b.beat);
+    out.push(...events.map(e=>e.xml),"</measure>");
+  });
+  out.push("</part></score-partwise>");
+  downloadBlob(new Blob([out.join("\n")],{type:"application/vnd.recordare.musicxml+xml"}),song().id+"-solo-seed"+seed+".musicxml");
+}
+function exportSvg(){
+  const svg=$("score").querySelector("svg"); if(!svg)return;
+  downloadBlob(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"}),song().id+"-score-seed"+seed+".svg");
+}
+async function shareSeed(){
+  const u=new URL(location.href);
+  u.searchParams.set("seed",seed); u.searchParams.set("song",song().id);
+  u.searchParams.set("style",$("styleSel").value); u.searchParams.set("engine",$("engineSel").value);
+  try{ await navigator.clipboard.writeText(u.toString()); $("shareBtn").textContent="✓ 링크 복사됨"; }
+  catch(e){ prompt("시드 링크",u.toString()); }
+  setTimeout(()=>$("shareBtn").textContent="🔗 시드 링크 복사",2000);
+}
+
+function refresh(regenerate=true){
+  const s=song();
+  $("songTitle").textContent=s.title; $("songSub").textContent=s.subtitle;
+  $("songMeta").textContent=s.measures.length+"마디 · "+s.measures.reduce((a,m)=>a+m.chords.length,0)+"개 코드 기호";
+  $("practice").textContent="연습 포인트 — "+s.practice;
+  $("focusTags").innerHTML=s.focus.map(f=>`<span class="tag">${esc(f)}</span>`).join("");
+  $("xmlLink").href=s.file||"#"; $("xmlLink").parentElement.style.display=s.file?"":"none";
+  if(regenerate) generateSolo();
+  renderScore();
+}
+function init(){
+  $("songSel").innerHTML=SONGS.map((s,i)=>`<option value="${i}">${esc(s.title)}</option>`).join("");
+  $("tempo").value=song().tempo; $("tempoVal").textContent=song().tempo;
+  $("songSel").addEventListener("change",e=>{stop();songIdx=+e.target.value;$("tempo").value=song().tempo;$("tempoVal").textContent=song().tempo;refresh();});
+  for(const id of ["styleSel","diffSel","headBorrow","engineSel","minorSel"]) $(id).addEventListener("change",()=>refresh());
+  $("density").addEventListener("input",e=>{$("densityVal").textContent=e.target.value;refresh();});
+  $("importFile").addEventListener("change",async e=>{ if(e.target.files[0]){ try{await importMusicXml(e.target.files[0]);}catch(err){alert("MusicXML을 읽지 못했어요: "+err.message);} }});
+  $("xmlBtn").addEventListener("click",exportMusicXml);
+  $("svgBtn").addEventListener("click",exportSvg);
+  $("shareBtn").addEventListener("click",shareSeed);
+  $("transpose").addEventListener("input",e=>{$("trVal").textContent=e.target.value;refresh();});
+  $("tempo").addEventListener("input",e=>$("tempoVal").textContent=e.target.value);
+  $("viewSel").addEventListener("change",renderScore);
+  $("newBtn").addEventListener("click",()=>{seed=(Math.random()*1e9)|0;refresh();});
+  $("playBtn").addEventListener("click",play);
+  $("stopBtn").addEventListener("click",()=>stop());
+  $("midiBtn").addEventListener("click",downloadMidi);
+  const q=new URLSearchParams(location.search);
+  if(q.get("seed"))seed=+q.get("seed")||seed;
+  const si=SONGS.findIndex(x=>x.id===q.get("song")); if(si>=0){songIdx=si;$("songSel").value=si;$("tempo").value=song().tempo;$("tempoVal").textContent=song().tempo;}
+  if(q.get("style"))$("styleSel").value=q.get("style");
+  if(q.get("engine"))$("engineSel").value=q.get("engine");
+  refresh();
+}
+init();
+</script>
+</body>
+</html>
