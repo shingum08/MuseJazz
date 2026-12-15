@@ -66,13 +66,13 @@ footer{color:var(--muted);font-size:13.5px;margin-top:34px;border-top:1px solid 
       <option value="3" selected>3 · 중급</option><option value="4">4 · 중상급 (텐션)</option><option value="5">5 · 심화</option>
     </select></div>
     <div><label for="seqSel">연주 순서</label><select id="seqSel">
-      <option value="head-solo-head" selected>헤드 → 솔로 → 헤드</option>
-      <option value="solo">솔로만</option><option value="head-solo">헤드 → 솔로</option><option value="head">헤드만</option>
+      <option value="head-solo-head">헤드 → 솔로 → 헤드</option>
+      <option value="solo" selected>솔로만</option><option value="head-solo">헤드 → 솔로</option><option value="head">헤드만</option>
     </select></div>
     <div><label for="tempo">속도 <span id="tempoVal"></span> BPM</label><input id="tempo" type="range" min="60" max="240" step="1"></div>
     <div><label for="transpose">조 변환 <span id="trVal">0</span> 반음</label><input id="transpose" type="range" min="-6" max="6" step="1" value="0"></div>
     <div><label for="viewSel">악보 표시</label><select id="viewSel">
-      <option value="both" selected>헤드 + 솔로 함께</option><option value="solo">솔로만</option><option value="head">헤드(리드시트)만</option><option value="hide">음표 가리기 (듣고 따라 불기)</option>
+      <option value="both" selected>헤드 + 솔로 함께</option><option value="solo" selected>솔로만</option><option value="head">헤드(리드시트)만</option><option value="hide">음표 가리기 (듣고 따라 불기)</option>
     </select></div>
   </div>
   <div class="controls" style="margin-top:14px">
