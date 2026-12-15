@@ -553,9 +553,11 @@ function noiseHit(t,dur,gain,filterFreq,type="highpass"){
 }
 function kick(t,gain=0.10){ const {ctx,master}=audio; const o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.setValueAtTime(120,t); o.frequency.exponentialRampToValueAtTime(48,t+0.12); g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.16); o.connect(g);g.connect(master);o.start(t);o.stop(t+0.2);scheduledNodes.push(o); }
 
-function play(){
+async function play(){
   stop(true);
-  const {ctx}=ensureAudio(); ctx.resume();
+  const {ctx}=ensureAudio();
+  try{ await ctx.resume(); }catch(e){}
+  if(ctx.state!=="running"){ alert("브라우저가 소리를 막고 있어요. 기기의 무음 모드를 끄고, 화면을 한 번 누른 뒤 다시 연주해 주세요."); return; }
   const ms=song().measures;
   let lo=parseInt($("loopStart").value)||0, hi=parseInt($("loopEnd").value)||0;
   lo=lo>0?Math.min(lo,ms.length)-1:0; hi=hi>0?Math.min(hi,ms.length)-1:ms.length-1;
@@ -563,7 +565,7 @@ function play(){
   const range=[]; for(let i=lo;i<=hi;i++)range.push(i);
   const seq=$("seqSel").value.split("-");
   let bpm0=+$("tempo").value;
-  let t=ctx.currentTime+0.08; const startAt=t;
+  let t=ctx.currentTime+0.20; const startAt=t;
   const beat0=60/bpm0;
   if($("countIn").checked){ for(let i=0;i<4;i++) noiseHit(t+i*beat0,0.05,i===0?0.20:0.12,2500); t+=4*beat0; }
   const chorusMap=[];
